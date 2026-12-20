@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SNIPPIT</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>SNIPPIT</h1>
+    </header>
+
+    <!-- HOME SCREEN -->
+    <main id="home-screen">
+
+        <h2>Choose a category</h2>
+
+        <div class="categories">
+            <button onclick="startGame('random')">Random</button>
+            <button onclick="startGame('rock')">Rock</button>
+            <button onclick="startGame('classic-rock')">Classic Rock</button>
+            <button onclick="startGame('pop')">Pop</button>
+            <button onclick="startGame('indie')">Indie</button>
+            <button onclick="startGame('country')">Country</button>
+            <button onclick="startGame('metal')">Metal</button>
+            <button onclick="startGame('punk')">Punk</button>
+
+            <button onclick="startGame('1960s')">1960s</button>
+            <button onclick="startGame('1970s')">1970s</button>
+            <button onclick="startGame('1980s')">1980s</button>
+            <button onclick="startGame('1990s')">1990s</button>
+            <button onclick="startGame('2000s')">2000s</button>
+            <button onclick="startGame('2010s')">2010s</button>
+        </div>
+
+    </main>
+
+
+    <!-- GAME SCREEN -->
+    <main id="game-screen" style="display: none;">
+
+        <button class="back-button" onclick="goHome()">← Back</button>
+
+        <h2 id="category-title">Random</h2>
+
+<div class="album-area">
+    <img id="album-cover" src="" alt="Album artwork">
+
+    <div id="song-information" style="display: none;">
+        <h2 id="song-title"></h2>
+        <p id="artist-name"></p>
+        <p id="album-name"></p>
+    </div>
+</div>
+
+<p class="instruction">Guess the song!</p> 
+
+        <div class="attempts">
+            <span id="attempt-number">Attempt 1 of 6</span>
+        </div>
+
+     <div class="player-buttons">
+    <button id="play-button" onclick="playSong()">
+        ▶ PLAY
+    </button>
+    <button id="skip-button" onclick="skipSong()">
+        SKIP →
+    </button>
+</div>
+
+<audio id="audio-player"></audio>
+
+<div class="progress-container">
+    <div id="progress-bar"></div>
+</div>
+
+
+
+        <!-- SIX ATTEMPT BARS -->
+        <div id="attempt-bars">
+
+            <div class="attempt-bar"></div>
+            <div class="attempt-bar"></div>
+            <div class="attempt-bar"></div>
+            <div class="attempt-bar"></div>
+            <div class="attempt-bar"></div>
+            <div class="attempt-bar"></div>
+
+        </div>
+
+        <!-- GUESS AREA -->
+     <div class="guess-area">
+
+    <div class="input-container">
+
+        <input
+            type="text"
+            id="song-guess"
+            placeholder="Search song and artist..."
+            autocomplete="off"
+        >
+
+        <div id="song-suggestions" class="suggestions"></div>
+
+    </div>
+
+    <button onclick="checkGuess()">GUESS</button>
+
+
+        <p id="game-message"></p>
+
+        <button id="another-button" onclick="playAgain()" style="display: none;">
+            PLAY AGAIN
+        </button>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
